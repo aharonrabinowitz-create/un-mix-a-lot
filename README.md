@@ -28,6 +28,7 @@ Un-Mix-a-Lot is free software provided **"as is", with no warranty of any kind**
 | BandIt v2 (Cloud, MVSEP) | Same model, run on mvsep.com | Uploads your audio. Needs your own MVSEP API token (Settings, Model tab). |
 | DnR v3 (Cloud, MVSEP) | Highest quality in our tests | Uploads your audio. Needs your MVSEP token. The free MVSEP tier allows one job at a time. |
 | SAM Audio (Local) | Pulls out whatever you describe | Needs gated Hugging Face weights and an NVIDIA GPU with about 13 GB of video memory. Hidden automatically on computers that can't run it. |
+| Karaoke (Local, experimental) | Takes the lead vocal out; the music keeps the backup vocals. An optional button then tries to split the backup vocals out | Needs an NVIDIA GPU. Installs a few helper tools and downloads about 2 GB of models on first use. **The lead-vocal model is free for non-commercial use only** (see License and credits). |
 
 The MVSEP token is stored in `settings.json` next to the app. That file is ignored by git and is never uploaded.
 
@@ -154,6 +155,7 @@ This project's own code is MIT (see `LICENSE`). It does not include any third-pa
 
 - **SAM Audio (Meta).** Code and weights are under Meta's [SAM License](https://github.com/facebookresearch/sam-audio/blob/main/LICENSE). Users install `sam_audio` from Meta's GitHub and download the weights from Hugging Face after accepting Meta's terms. **Do not bundle SAM Audio code or weights in this repo or in an installer**; if SAM Materials are ever redistributed, the license text must go with them. Banned uses in Meta's license include military, weapons and espionage uses and breaking privacy or export law. Credit: SAM Audio, arXiv 2512.18099. This is a summary, not legal advice.
 - **BandIt v2.** Code Apache-2.0 (see `stemsplit/bandit_v2/LICENSE`). Weights are CC BY-SA 4.0 (Zenodo record 12701995): credit the authors and share adaptations alike. They are downloaded on first use, not stored in this repo. The older BandIt weights (Zenodo record 10160698) are CC BY-NC and are not used.
+- **Karaoke mode.** The lead-vocal model is becruily's `mel-band-roformer-karaoke` on Hugging Face. It has no formal license file; the author states in the model's discussion that it is free to use as long as the use is not commercial, and that commercial use must be discussed with him. Treat it as **non-commercial only**, and ask the author before any commercial use. The optional backup-vocal split uses Kimberley Jensen's Mel-Band RoFormer vocal model (MIT). Both are downloaded on first use through the MIT-licensed `audio-separator` package, not stored in this repo or an installer.
 - **MVSEP.** The cloud engines (BandIt v2 and DnR v3) run on [mvsep.com](https://mvsep.com) using each person's own account and API token. Your audio is uploaded to MVSEP. Read their terms and limits (the free tier allows one job at a time). DnR v3 weights are not public.
 - **Voice splitting** uses Silero VAD and SpeechBrain's ECAPA speaker model, installed automatically on first use under their own licenses.
 

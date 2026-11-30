@@ -1034,7 +1034,9 @@ ENGINE_NOTES = {
     ENGINE_LOCAL: "Splits into dialogue, music and effects with no prompts. First use downloads about 450 MB.",
     ENGINE_KARAOKE: "Takes the lead vocal out; the music keeps the backup vocals. After it runs, a Split backup vocals button "
                     "can try to take them out too (not always reliable). **Experimental.** First use installs some tools and "
-                    "downloads about 2 GB of models, and works best with an NVIDIA GPU.",
+                    "downloads about 2 GB of models, and works best with an NVIDIA GPU. "
+                    "**License:** the lead-vocal model is by becruily and is free for non-commercial use only. "
+                    "Commercial use needs the author's permission.",
     ENGINE_CLOUD: "Best quality, runs on mvsep.com. **Your audio is uploaded there.** Needs your MVSEP token (Settings, Model tab).",
     ENGINE_CLOUD2: "The same BandIt v2 model as on this PC, but run on mvsep.com. **Your audio is uploaded there.** Needs your MVSEP token (Settings, Model tab).",
 }
