@@ -115,6 +115,18 @@ Function LogDone
   FileClose $1
 FunctionEnd
 
+Function MakeShortcuts
+  SetOutPath "$INSTDIR"
+  CreateDirectory "$SMPROGRAMS\${APP}"
+  CreateShortcut "$SMPROGRAMS\${APP}\${APP}.lnk" "$INSTDIR\.venv\Scripts\pythonw.exe" '"$INSTDIR\desktop.py"' "$INSTDIR\icon.ico" 0
+  CreateShortcut "$SMPROGRAMS\${APP}\Uninstall ${APP}.lnk" "$INSTDIR\Uninstall.exe"
+  CreateShortcut "$DESKTOP\${APP}.lnk" "$INSTDIR\.venv\Scripts\pythonw.exe" '"$INSTDIR\desktop.py"' "$INSTDIR\icon.ico" 0
+  FileOpen $1 "$INSTDIR\setup-log.txt" a
+  FileSeek $1 0 END
+  FileWrite $1 "Shortcuts created (Start menu and Desktop).$\r$\n"
+  FileClose $1
+FunctionEnd
+
 Section "Install"
   ; close a running copy first: its open files would otherwise block the update or leave a broken install
   nsExec::Exec `powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-CimInstance Win32_Process | Where-Object { $$_.ExecutablePath -like '$INSTDIR\*' } | ForEach-Object { Stop-Process -Id $$_.ProcessId -Force -ErrorAction SilentlyContinue }"`
@@ -133,6 +145,8 @@ Section "Install"
   WriteRegDWORD HKCU "${UNKEY}" "NoModify" 1
   WriteRegDWORD HKCU "${UNKEY}" "NoRepair" 1
   Call LogStart
+  ; shortcuts first, so they exist even if the long step below is interrupted
+  Call MakeShortcuts
 
   ${If} $IsUpdate == 1
     DetailPrint "Updating. Checking the audio libraries (already installed, so this is quick) ..."
@@ -155,11 +169,7 @@ Section "Install"
   ${EndIf}
 
   DetailPrint "Creating shortcuts ..."
-  SetOutPath "$INSTDIR"
-  CreateDirectory "$SMPROGRAMS\${APP}"
-  CreateShortcut "$SMPROGRAMS\${APP}\${APP}.lnk" "$INSTDIR\.venv\Scripts\pythonw.exe" '"$INSTDIR\desktop.py"' "$INSTDIR\icon.ico" 0
-  CreateShortcut "$SMPROGRAMS\${APP}\Uninstall ${APP}.lnk" "$INSTDIR\Uninstall.exe"
-  CreateShortcut "$DESKTOP\${APP}.lnk" "$INSTDIR\.venv\Scripts\pythonw.exe" '"$INSTDIR\desktop.py"' "$INSTDIR\icon.ico" 0
+  Call MakeShortcuts
 
   DetailPrint "Done."
   Call LogDone
